@@ -1,9 +1,9 @@
 FROM quay.io/fedora/fedora-bootc:45
 
-# 1. RPM Fusion (free / nonfree) 저장소 추가
+# 1. RPM Fusion
 RUN dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
-# 2. NVIDIA 드라이버 및 커널 헤더 설치
+# 2. install
 RUN dnf install -y \
     akmod-nvidia \
     xorg-x11-drv-nvidia-cuda \
@@ -22,11 +22,21 @@ RUN dnf install -y \
     dnf remove -y toolbox ibus plasma-discover && \
     systemctl set-default graphical.target
 
-# 3. 이미지 내 커널 버전 기준으로 akmods 강제 빌드 및 생성된 kmod 확인
+# 3. build nvidia driver
 RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) && \
     akmods --force --kernels "${KERNEL_VERSION}" && \
     ls -la /var/cache/akmods/nvidia/
 
-# 4. 캐시 정리
+# 4. remove cache
 RUN dnf clean all && \
     systemctl enable plasmalogin; systemctl mask systemd-remount-fs.service
+
+# 5. remove nouveau
+RUN mkdir -p /usr/lib/bootc/kargs.d && \
+    cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml
+kargs = [
+    "rd.driver.blacklist=nouveau",
+    "modprobe.blacklist=nouveau",
+    "nvidia-drm.modeset=1"
+]
+EOF
