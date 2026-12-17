@@ -7,7 +7,7 @@
 
 `podman pull`
 ```
-sudo podman pull quay.io/dani618/fedora:latest
+sudo podman pull ghcr.io/eliblue829/my-os:latest
 ```
 `podman run` (mkdir -p output)
 ```
@@ -21,5 +21,5 @@ sudo podman run --rm -it --privileged \
   --type anaconda-iso \
   --rootfs btrfs \
   --config /config.toml \
-  quay.io/dani618/fedora:latest
+  ghcr.io/eliblue829/my-os:latest
 ```
