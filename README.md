@@ -1,6 +1,9 @@
-# my-os (/home/dani/.local/os-test/Containerfile.fedora)
+# my-os
 
 <img width="1488" height="931" alt="image" src="https://github.com/user-attachments/assets/ef842c05-5671-40c9-85e8-c44adcf79a86" />
+
+
+/home/dani/.local/os-test/Containerfile.fedora
 
 `podman pull`
 ```
