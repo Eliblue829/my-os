@@ -1,0 +1,37 @@
+name: Build and Push to GHCR
+
+on:
+  push:
+    branches: [ "main" ] # main 브랜치에 푸시할 때마다 실행
+  workflow_dispatch: # GitHub 웹페이지에서 수동 실행 버튼 활성화
+
+env:
+  REGISTRY: ghcr.io
+  # GitHub 사용자명/이미지이름 (반드시 모두 소문자여야 함)
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # GHCR 푸시를 위한 필수 권한
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Container image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Containerfile.fedora # 사용 중인 Containerfile 경로
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
