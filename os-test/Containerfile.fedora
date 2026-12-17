@@ -24,7 +24,7 @@ RUN dnf install -y \
     dnf remove -y toolbox ibus plasma-discover && \
     systemctl set-default graphical.target
 
-# 5. disable nouveau
+# 3. disable nouveau
 RUN mkdir -p /usr/lib/bootc/kargs.d && \
     cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml
 kargs = [
@@ -36,11 +36,11 @@ EOF
 
 RUN echo 'omit_drivers+=" nouveau "' > /etc/dracut.conf.d/99-nouveau-blacklist.conf
 
-# 3. build nvidia driver
+# 4. build nvidia driver
 RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) && \
     akmods --force --kernels "${KERNEL_VERSION}" && \
     ls -la /var/cache/akmods/nvidia/
 
-# 4. remove cache
+# 5. remove cache
 RUN dnf clean all && \
     systemctl enable plasmalogin; systemctl mask systemd-remount-fs.service
