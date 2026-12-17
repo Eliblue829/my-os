@@ -1,0 +1,29 @@
+FROM quay.io/fedora/fedora-bootc:45
+
+# 1. RPM Fusion (free / nonfree) 저장소 추가
+RUN dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
+# 2. NVIDIA 드라이버 및 커널 헤더 설치
+RUN dnf install -y \
+    akmod-nvidia \
+    xorg-x11-drv-nvidia-cuda \
+    @kde-desktop \
+    steam \
+    podman \
+    fastfetch \
+    kernel-devel \
+    fcitx5 \
+    fcitx5-hangul \
+    fcitx5-qt \
+    fcitx5-gtk \
+    google-noto-sans-cjk-fonts \
+    firefox zram-generator zram-generator-defaults; dnf remove -y toolbox ibus; systemctl set-default graphical.target
+
+# 3. 이미지 내 커널 버전 기준으로 akmods 강제 빌드 및 생성된 kmod 확인
+RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) && \
+    akmods --force --kernels "${KERNEL_VERSION}" && \
+    ls -la /var/cache/akmods/nvidia/
+
+# 4. 캐시 정리
+RUN dnf clean all && \
+    systemctl enable plasmalogin; systemctl mask systemd-remount-fs.service
