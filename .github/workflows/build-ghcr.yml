@@ -32,6 +32,6 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Containerfile.fedora # 사용 중인 Containerfile 경로
+          file: my-os/os-test/Containerfile.fedora # 사용 중인 Containerfile 경로
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
