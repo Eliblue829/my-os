@@ -1,10 +1,9 @@
 # my-os
 
-`build`
+`podman pull`
 ```
-sudo podman build -t my-fedora -f /home/dani/.local/os-test/Containerfile.fedora /home/dani/.local/os-test
+sudo podman pull quay.io/dani618/fedora:latest
 ```
-
 `podman run` (mkdir -p output)
 ```
 sudo podman run --rm -it --privileged \
@@ -17,5 +16,5 @@ sudo podman run --rm -it --privileged \
   --type anaconda-iso \
   --rootfs btrfs \
   --config /config.toml \
-  localhost/my-fedora:latest
+  quay.io/dani618/fedora:latest
 ```
