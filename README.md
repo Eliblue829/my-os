@@ -11,7 +11,9 @@ or
 sudo bootc switch ghcr.io/eliblue829/my-os:latest
 ```
 
-`/home/dani/.local/os-test/Containerfile.fedora`
+#create an ISO image (Podman is required.)
+
+standard: `/home/dani/.local/os-test/Containerfile.fedora`, `/home/dani/.local/os-test/config.toml`
 
 `podman pull`
 ```
