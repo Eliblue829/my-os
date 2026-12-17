@@ -1,4 +1,4 @@
-[[customizations.user]]
-name = "dani"
-password = "123" #password
-groups = ["wheel"]
+[customizations.installer.kickstart]
+contents = """
+graphical
+"""
