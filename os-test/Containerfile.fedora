@@ -17,7 +17,10 @@ RUN dnf install -y \
     fcitx5-qt \
     fcitx5-gtk \
     google-noto-sans-cjk-fonts \
-    firefox zram-generator zram-generator-defaults; dnf remove -y toolbox ibus; systemctl set-default graphical.target
+    firefox \
+    zram-generator zram-generator-defaults && \
+    dnf remove -y toolbox ibus plasma-discover && \
+    systemctl set-default graphical.target
 
 # 3. 이미지 내 커널 버전 기준으로 akmods 강제 빌드 및 생성된 kmod 확인
 RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) && \
