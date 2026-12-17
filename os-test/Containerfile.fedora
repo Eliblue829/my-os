@@ -7,6 +7,7 @@ RUN dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-rele
 RUN dnf install -y \
     akmod-nvidia \
     xorg-x11-drv-nvidia-cuda \
+    xorg-x11-drv-nvidia-libs.i686 \
     @kde-desktop \
     steam \
     podman \
@@ -18,9 +19,22 @@ RUN dnf install -y \
     fcitx5-gtk \
     google-noto-sans-cjk-fonts \
     firefox \
-    zram-generator zram-generator-defaults && \
+    zram-generator \
+    zram-generator-defaults && \
     dnf remove -y toolbox ibus plasma-discover && \
     systemctl set-default graphical.target
+
+# 5. disable nouveau
+RUN mkdir -p /usr/lib/bootc/kargs.d && \
+    cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml
+kargs = [
+    "rd.driver.blacklist=nouveau",
+    "modprobe.blacklist=nouveau",
+    "nvidia-drm.modeset=1"
+]
+EOF
+
+RUN echo 'omit_drivers+=" nouveau "' > /etc/dracut.conf.d/99-nouveau-blacklist.conf
 
 # 3. build nvidia driver
 RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) && \
@@ -30,13 +44,3 @@ RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) 
 # 4. remove cache
 RUN dnf clean all && \
     systemctl enable plasmalogin; systemctl mask systemd-remount-fs.service
-
-# 5. remove nouveau
-RUN mkdir -p /usr/lib/bootc/kargs.d && \
-    cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml
-kargs = [
-    "rd.driver.blacklist=nouveau",
-    "modprobe.blacklist=nouveau",
-    "nvidia-drm.modeset=1"
-]
-EOF
