@@ -2,6 +2,14 @@
 
 <img width="1488" height="931" alt="image" src="https://github.com/user-attachments/assets/ef842c05-5671-40c9-85e8-c44adcf79a86" />
 
+`upgrade`
+```
+sudo bootc upgrade
+```
+or
+```
+sudo bootc switch ghcr.io/eliblue829/my-os:latest
+```
 
 `/home/dani/.local/os-test/Containerfile.fedora`
 
