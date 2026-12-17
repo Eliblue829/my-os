@@ -30,7 +30,7 @@ RUN mkdir -p /usr/lib/bootc/kargs.d && \
 kargs = [
     "rd.driver.blacklist=nouveau",
     "modprobe.blacklist=nouveau",
-    "nvidia-drm.modeset=1"
+    "nvidia-drm.modeset=1",
     "video=HDMI-A-1:1920x1080@75"
 ]
 EOF
