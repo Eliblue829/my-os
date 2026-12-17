@@ -17,6 +17,5 @@ sudo podman run --rm -it --privileged \
   --type anaconda-iso \
   --rootfs btrfs \
   --config /config.toml \
-  --local \
   localhost/my-fedora:latest
 ```
