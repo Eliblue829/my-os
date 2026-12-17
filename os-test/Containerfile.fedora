@@ -22,7 +22,7 @@ RUN dnf install -y \
     zram-generator \
     zram-generator-defaults && \
     dnf remove -y toolbox ibus plasma-discover && \
-    systemctl set-default graphical.target
+    dnf clean all
 
 # 3. disable nouveau
 RUN mkdir -p /usr/lib/bootc/kargs.d && \
@@ -31,6 +31,7 @@ kargs = [
     "rd.driver.blacklist=nouveau",
     "modprobe.blacklist=nouveau",
     "nvidia-drm.modeset=1"
+    "video=HDMI-A-1:1920x1080@75"
 ]
 EOF
 
@@ -41,6 +42,7 @@ RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) 
     akmods --force --kernels "${KERNEL_VERSION}" && \
     ls -la /var/cache/akmods/nvidia/
 
-# 5. remove cache
-RUN dnf clean all && \
-    systemctl enable plasmalogin; systemctl mask systemd-remount-fs.service
+# 5. systemctl
+RUN systemctl set-default graphical.target && \
+    systemctl enable plasmalogin && \
+    systemctl mask systemd-remount-fs.service
