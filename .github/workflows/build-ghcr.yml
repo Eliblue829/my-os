@@ -20,6 +20,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 1. 캐시 기능을 쓰기 위해 Buildx를 먼저 세팅합니다 (필수!)
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Log in to the Container registry
         uses: docker/login-action@v3
         with:
@@ -34,3 +38,6 @@ jobs:
           file: ./os-test/Containerfile.fedora
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          # 2. GitHub Actions 캐시 저장 및 불러오기
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
