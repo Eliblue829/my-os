@@ -1,7 +1,4 @@
-# my-os
-
-![Uploading image.png…]()
-
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/97e35ca6-573f-4d13-bf89-2c843e6f8cf3" />
 
 `upgrade`
 ```
@@ -12,9 +9,9 @@ or
 sudo bootc switch ghcr.io/eliblue829/my-os:latest
 ```
 
-# Create an ISO image (Podman is required.)
+## Create an raw image (Podman is required.)
 
-standard: `/home/dani/.local/os-test/Containerfile.fedora`, `/home/dani/.local/os-test/config.toml`
+standard: `/home/dani/.local/os-test/config.toml`
 
 `podman pull`
 ```
@@ -38,3 +35,19 @@ sudo podman run --rm -it --privileged \
 ```
 sudo dd if=disk.raw of=/dev/sdX bs=4M status=progress conv=fsync
 ```
+
+## Build and Install Locally
+1. Build the image locally
+```
+sudo podman build -t my-os -f /var/home/dani/.local/bin/Containerfile.my-os
+```
+2. Switch to the custom image (First time only)
+```
+sudo bootc switch --transport containers-storage localhost/my-os:latest
+```
+3. Upgrade the system
+```
+sudo bootc upgrade
+```
+
+
