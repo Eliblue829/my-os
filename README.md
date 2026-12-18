@@ -33,3 +33,7 @@ sudo podman run --rm -it --privileged \
   --config /config.toml \
   ghcr.io/eliblue829/my-os:latest
 ```
+
+```
+sudo dd if=disk.raw of=/dev/sdX bs=4M status=progress conv=fsync
+```
