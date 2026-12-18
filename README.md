@@ -1,6 +1,6 @@
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/97e35ca6-573f-4d13-bf89-2c843e6f8cf3" />
 
-`upgrade`
+## upgrade
 ```
 sudo bootc upgrade
 ```
