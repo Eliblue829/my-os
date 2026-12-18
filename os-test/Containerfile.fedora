@@ -46,9 +46,13 @@ kargs = [
     "nvidia-drm.fbdev=1"
 ]
 EOF
-echo 'kargs = ["console=tty0"]' > /usr/lib/bootc/kargs.d/10-console.toml
 
-RUN echo 'omit_drivers+=" nouveau "' > /etc/dracut.conf.d/99-nouveau-blacklist.conf
+# 기존 기본 console 설정이 있다면 삭제 후 새로 작성
+RUN rm -f /usr/lib/bootc/kargs.d/*console*.toml && \
+    echo 'kargs = ["console=tty0", "quiet", "rhgb"]' > /usr/lib/bootc/kargs.d/10-console.toml
+
+RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core) && \
+    dracut --force --kver "${KERNEL_VERSION}"
 
 # 6. 서비스 활성화
 RUN systemctl set-default graphical.target && \
