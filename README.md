@@ -28,7 +28,7 @@ sudo podman run --rm -it --privileged \
   -v /var/lib/containers/storage:/var/lib/containers/storage \
   -v $(pwd)/.local/os-test/config.toml:/config.toml \
   ghcr.io/osbuild/bootc-image-builder:latest \
-  --type anaconda-iso \
+  --type raw \
   --rootfs btrfs \
   --config /config.toml \
   ghcr.io/eliblue829/my-os:latest
