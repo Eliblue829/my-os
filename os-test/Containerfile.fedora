@@ -31,7 +31,10 @@ kargs = [
     "rd.driver.blacklist=nouveau",
     "modprobe.blacklist=nouveau",
     "nvidia-drm.modeset=1",
-    "video=HDMI-A-1:1920x1080@75"
+    "nvidia-drm.fbdev=1"
+]
+delete-kargs = [
+    "console=ttyS0"
 ]
 EOF
 
