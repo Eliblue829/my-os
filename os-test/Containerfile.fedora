@@ -46,6 +46,7 @@ kargs = [
     "nvidia-drm.fbdev=1"
 ]
 EOF
+echo 'kargs = ["console=tty0"]' > /usr/lib/bootc/kargs.d/10-console.toml
 
 RUN echo 'omit_drivers+=" nouveau "' > /etc/dracut.conf.d/99-nouveau-blacklist.conf
 
