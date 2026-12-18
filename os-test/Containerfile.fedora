@@ -53,10 +53,9 @@ EOF
 RUN rm -f /usr/lib/bootc/kargs.d/*console*.toml && \
     echo 'kargs = ["console=tty0", "quiet", "rhgb"]' > /usr/lib/bootc/kargs.d/10-console.toml
 
-RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | tail -n 1) && \
-    dracut --no-hostonly --kver "${KERNEL_VERSION}" --force "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
-
 # 6. 서비스 활성화
 RUN systemctl set-default graphical.target && \
     systemctl enable plasmalogin && \
     systemctl mask systemd-remount-fs.service
+
+RUN bootc container lint
