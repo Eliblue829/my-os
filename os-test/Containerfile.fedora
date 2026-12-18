@@ -24,9 +24,8 @@ RUN dnf install -y \
     dnf remove -y toolbox ibus plasma-discover && \
     dnf clean all
 
-# 3. disable nouveau & remove serial console from base image
-RUN sed -i 's/"console=ttyS0",\?//g' /usr/lib/bootc/kargs.d/*.toml 2>/dev/null || true && \
-    mkdir -p /usr/lib/bootc/kargs.d && \
+# 3. disable nouveau
+RUN mkdir -p /usr/lib/bootc/kargs.d && \
     cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml
 kargs = [
     "rd.driver.blacklist=nouveau",
@@ -35,7 +34,6 @@ kargs = [
     "nvidia-drm.fbdev=1"
 ]
 EOF
-
 
 RUN echo 'omit_drivers+=" nouveau "' > /etc/dracut.conf.d/99-nouveau-blacklist.conf
 
