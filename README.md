@@ -33,7 +33,7 @@ sudo podman run --rm -it --privileged \
 ```
 
 ```
-sudo dd if=disk.raw of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=/var/home/dani/output/image/disk.raw of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
 ## Build and Install Locally
