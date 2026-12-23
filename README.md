@@ -29,7 +29,7 @@ sudo podman run --rm -it --privileged \
   --type raw \
   --rootfs btrfs \
   --config /config.toml \
-  ghcr.io/eliblue829/my-os:latest
+  localhost/my-os:latest
 ```
 
 ```
@@ -39,7 +39,7 @@ sudo dd if=disk.raw of=/dev/sdX bs=4M status=progress conv=fsync
 ## Build and Install Locally
 1. Build the image locally
 ```
-sudo podman build -t my-os -f /var/home/dani/.local/bin/Containerfile.my-os
+sudo podman build -t my-os -f /var/home/dani/.local/os-test/Containerfile.my-os
 ```
 2. Switch to the custom image (First time only)
 ```
