@@ -9,7 +9,7 @@ or
 sudo bootc switch ghcr.io/eliblue829/my-os:latest
 ```
 
-## Create an raw image (Podman is required.)
+## Create an iso image (Podman is required.)
 
 standard: `/home/dani/.local/os-test/config.toml`
 
