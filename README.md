@@ -24,6 +24,7 @@ sudo podman run --rm -it --privileged \
   --security-opt label=type:unconfined_t \
   -v $(pwd)/output:/output \
   -v /var/lib/containers/storage:/var/lib/containers/storage \
+  -v /var/home/dani/.local/os-test/config.toml:/config.toml \
   ghcr.io/osbuild/bootc-image-builder:latest \
   --type anaconda-iso \
   --rootfs btrfs \
