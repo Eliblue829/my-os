@@ -1,4 +1,4 @@
-[[customizations.user]]
-name = "dani" # You can enter the name you would like to use.
-password = "원하는_비밀번호" # You can enter the password you would like to use.
-groups = ["wheel"]
+[customizations.installer.kickstart]
+contents = """
+graphical
+"""
