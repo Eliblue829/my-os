@@ -9,7 +9,7 @@ or
 sudo bootc switch ghcr.io/eliblue829/my-os:latest
 ```
 
-## Create an iso image (Podman is required.)
+## Create an iso image (그냥 실버블루 iso 쓰면 편하게 설치할 수 있어요. 이유를 모르겠는데 anaconda가 안돼요. tty로 설치 가능한데.. 복잡해요.)
 
 standard: `/home/dani/.local/os-test/config.toml`
 
