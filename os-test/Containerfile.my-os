@@ -56,9 +56,8 @@ RUN dnf remove -y toolbox ibus plasma-discover
 # 이거 안적으면 부팅 속도 느려요.
 RUN rm -f /usr/lib/bootc/kargs.d/*console*.toml && \
     echo 'kargs = ["console=tty0", "quiet", "rhgb"]' > /usr/lib/bootc/kargs.d/10-console.toml
-
-# 4. 서비스 활성화
     
+# 4. 서비스 활성화
 RUN systemctl set-default graphical.target && \
     systemctl enable plasmalogin && \
     systemctl mask systemd-remount-fs.service
