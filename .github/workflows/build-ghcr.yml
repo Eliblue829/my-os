@@ -35,7 +35,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./os-test
-          file: ./os-test/Containerfile.fedora
+          file: ./os-test/Containerfile.myos
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
           # 2. GitHub Actions 캐시 저장 및 불러오기
