@@ -1,0 +1,13 @@
+FROM quay.io/fedora/fedora-bootc:45
+
+RUN echo "fastestmirror=True" >> /etc/dnf/dnf.conf
+
+RUN dnf upgrade -y && dnf install @xfce-desktop firefox -y
+
+RUN rm -f /usr/lib/bootc/kargs.d/*console*.toml && \
+    echo 'kargs = ["console=tty0", "quiet", "rhgb"]' > /usr/lib/bootc/kargs.d/10-console.toml
+    
+RUN systemctl set-default graphical.target && \
+    systemctl enable lightdm
+    
+RUN dnf autoremove -y && dnf clean all
