@@ -1,26 +1,20 @@
 FROM quay.io/fedora/fedora-silverblue:45
 
-RUN echo "fastestmirror=True" >> /etc/dnf/dnf.conf
-
-# 1. RPM Fusion 
-RUN dnf install -y \
+RUN echo "fastestmirror=True" >> /etc/dnf/dnf.conf && \
+    dnf install -y \
     https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
-    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-
-# 2. NVIDIA
-RUN dnf upgrade -y && \
+    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
+    dnf upgrade -y && \
     KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | tail -n 1) && \
     dnf install -y --setopt=tsflags=noscripts \
     akmod-nvidia \
     xorg-x11-drv-nvidia-cuda \
     xorg-x11-drv-nvidia-libs.i686 \
-    "kernel-devel-${KERNEL_VERSION}"
-    
-RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | tail -n 1) && \
+    "kernel-devel-${KERNEL_VERSION}" && \
     akmods --force --kernels "${KERNEL_VERSION}" && \
-    ls -la /var/cache/akmods/nvidia/
-
-RUN mkdir -p /usr/lib/bootc/kargs.d && \
+    ls -la /var/cache/akmods/nvidia/ && \
+    dnf clean all && \
+    mkdir -p /usr/lib/bootc/kargs.d && \
     cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml
 kargs = [
     "rd.driver.blacklist=nouveau",
@@ -29,8 +23,7 @@ kargs = [
     "nvidia-drm.fbdev=1"
 ]
 EOF
-    
-# 3. dnf install
+
 RUN dnf install -y \
     steam \
     distrobox \
@@ -38,11 +31,9 @@ RUN dnf install -y \
     fcitx5 \
     fcitx5-hangul \
     fcitx5-qt \
-    fcitx5-gtk
-    
-RUN dnf install -y @workstation-product-environment
-RUN dnf remove -y toolbox ibus
-
-RUN dnf autoremove -y && dnf clean all
-
-RUN bootc container lint
+    fcitx5-gtk \
+    @workstation-product-environment && \
+    dnf remove -y toolbox ibus && \
+    dnf autoremove -y && \
+    dnf clean all && \
+    bootc container lint
