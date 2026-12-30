@@ -1,5 +1,6 @@
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/97e35ca6-573f-4d13-bf89-2c843e6f8cf3" />
 
+
 > 💡 **참고:** `anaconda-iso` 빌드는 오류로 인해 제외했습니다. 일반 설치가 필요하면 공식 Fedora Silverblue ISO로 설치 후 아래 `bootc switch` 명령어를 사용하세요.
 
 ## Upgrade
