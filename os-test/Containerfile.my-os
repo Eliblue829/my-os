@@ -1,29 +1,20 @@
 FROM quay.io/fedora/fedora-bootc:45
 
-# 이거 안적으면 dnf 속도 느려요.
-RUN echo "fastestmirror=True" >> /etc/dnf/dnf.conf
-
-# 1. RPM Fusion 저장소 추가
-RUN dnf upgrade -y && \
-    dnf install -y \
+RUN echo "fastestmirror=True" >> /etc/dnf/dnf.conf && \
+    dnf install -y \ # RPM Fusion
     https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
-    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-
-# 2. NVIDIA 드라이버 설치
-RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | tail -n 1) && \
-    dnf install -y \
+    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
+    dnf upgrade -y && \
+    KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | tail -n 1) && \
+    dnf install -y --setopt=tsflags=noscripts \ # NVIDIA Driver
     akmod-nvidia \
     xorg-x11-drv-nvidia-cuda \
     xorg-x11-drv-nvidia-libs.i686 \
-    "kernel-devel-${KERNEL_VERSION}"
-
-# NVIDIA 빌드
-RUN KERNEL_VERSION=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | tail -n 1) && \
-    akmods --force --kernels "${KERNEL_VERSION}" && \
-    ls -la /var/cache/akmods/nvidia/
-
-# nouveau 드라이버 블랙리스트 추가
-RUN mkdir -p /usr/lib/bootc/kargs.d && \
+    "kernel-devel-${KERNEL_VERSION}" && \
+    akmods --force --kernels "${KERNEL_VERSION}" && \ # 드라이버 빌드
+    ls -la /var/cache/akmods/nvidia/ && \
+    dnf clean all && \
+    mkdir -p /usr/lib/bootc/kargs.d && \ # nouveau 드라이버 블랙리스트 추가
     cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml
 kargs = [
     "rd.driver.blacklist=nouveau",
@@ -33,7 +24,7 @@ kargs = [
 ]
 EOF
 
-# 3. 일반 앱 & 한글 입력기
+# 일반 앱 & 한글 입력기
 RUN dnf install -y \
     steam \
     distrobox \
@@ -45,24 +36,14 @@ RUN dnf install -y \
     google-noto-sans-cjk-fonts \
     firefox \
     zram-generator \
-    zram-generator-defaults
-
-# KDE 설치
-RUN dnf install -y @kde-desktop
-
-# 안쓰는 패키지 정리
-RUN dnf remove -y toolbox ibus plasma-discover
-
-# 이거 안적으면 부팅 속도 느려요.
-RUN rm -f /usr/lib/bootc/kargs.d/*console*.toml && \
-    echo 'kargs = ["console=tty0", "quiet", "rhgb"]' > /usr/lib/bootc/kargs.d/10-console.toml
-    
-# 4. 서비스 활성화
-RUN systemctl set-default graphical.target && \
+    zram-generator-defaults \
+    @kde-desktop && \
+    dnf remove -y toolbox ibus plasma-discover && \
+    rm -f /usr/lib/bootc/kargs.d/*console*.toml && \ # 이거 안하면 부팅 속도 느려요.
+    echo 'kargs = ["console=tty0", "quiet", "rhgb"]' > /usr/lib/bootc/kargs.d/10-console.toml && \
+    systemctl set-default graphical.target && \ # 이거 안하면 한글 입력기 안되고, plasmalogin 활성화 안돼요.
     systemctl enable plasmalogin && \
-    systemctl mask systemd-remount-fs.service
-
-# 5. 캐시 정리
-RUN dnf autoremove -y && dnf clean all
-
-RUN bootc container lint
+    systemctl mask systemd-remount-fs.service && \
+    dnf autoremove -y && \
+    dnf clean all && \
+    bootc container lint
