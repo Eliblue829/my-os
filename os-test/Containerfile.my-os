@@ -1,9 +1,9 @@
 FROM quay.io/fedora/fedora-bootc:45
 
-# 1. RPM Fusion
-# 2. NVIDIA 드라이버 설치
-# 3. NVIDIA 드라이버 빌드
-# 4. nouveau 드라이버 블랙리스트 추가
+# 1. RPM Fusion (dnf install -y https://mirrors.rpmfusion.org...)
+# 2. NVIDIA 드라이버 설치 (dnf install -y --setopt=tsflags=noscripts akmod-nvidia "xorg-x11-drv-nvidia-cuda" 이거 설치 안하면 nvidia-smi 안돼요.. "xorg-x11-drv-nvidia-libs.i686" 32비트 게임하려면 필수에요.)
+# 3. NVIDIA 드라이버 빌드 (akmods --force --kernels "${KERNEL_VERSION}")
+# 4. nouveau 드라이버 블랙리스트 추가 (cat <<EOF > /usr/lib/bootc/kargs.d/10-nvidia.toml)
 RUN echo "fastestmirror=True" >> /etc/dnf/dnf.conf && \
     dnf install -y \
     https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
@@ -28,12 +28,13 @@ kargs = [
 ]
 EOF
 
-# 1. 프로그램 설치
-# 2. 안쓰는 프로그램 제거
-# 3. 부팅 속도 빠르게 설정
-# 4. graphical.target으로 변경
-# 5. plasmalogin 활성화
-# 6. autoremove, 캐시 제거
+# 1. 프로그램 설치 (dnf install -y steam...)
+# 2. 안쓰는 프로그램 제거 (dnf remove -y toolbox ibus plasma-discover)
+# 3. 부팅 속도 빠르게 설정 (echo 'kargs = ["console=tty0", "quiet", "rhgb"]' > /usr/lib/bootc/kargs.d/10-console.toml 이거 안적으면 부팅 속도 너무 느려서 답답해요.)
+# 4. graphical.target으로 변경 (systemctl set-default graphical.target 이거 안적으면 부팅할때마다 plasmalogin 활성화 안돼서 너무 불편해요)
+# 5. plasmalogin 활성화 (systemctl enable plasmalogin)
+# 6. autoremove, 캐시 제거 (dnf autoremove -y && dnf clean all)
+# 7. 오류 없는지 확인 (bootc container lint)
 RUN dnf install -y \
     steam \
     distrobox \
