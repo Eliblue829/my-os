@@ -47,7 +47,7 @@ sudo bootc install to-disk --via-loopback --wipe --filesystem btrfs /dev/sdX
 ## Build and Install Locally
 1. **Build the image locally**
 ```bash
-sudo podman build -t my-os -f /var/home/dani/.local/os-test/Containerfile.my-os
+sudo podman build -t my-os -f /var/home/dani/.local/os-test/Containerfile
 ```
 
 2. **Switch to the custom image (First time only)**
